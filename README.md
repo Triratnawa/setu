@@ -492,6 +492,7 @@ Word 的自动更正、浏览器语法扩展可能在替换瞬间改写文本，
 | `iast/transcribe_check.py` | 自动转写纯函数自检 |
 | `iast/__init__.py` | 包标记 |
 | `tools/gen_vectors.py` | 从 `rules.json` 生成网页版的默认规则与逐字对拍向量（写入同级的 `setu-web` 仓库） |
+| `tools/build_readme_html.py` | 把本手册渲染成网页版 `readme.html`（写入同级的 `setu-web` 仓库） |
 
 以上即桌面版仓库中的**全部文件**。`config.json`、`rules.json.bak-*`（`backups/` 目录）、`iast_debug.log` 属于运行时生成物，已在 `.gitignore` 中排除；网页试用页（`index.html`、`readme.html`、`ai-log.html`、`styles.css`、`js/`、`test/`）在独立仓库 `setu-web`，在线地址 `https://triratnawa.github.io/setu-web/`。
 
@@ -1024,6 +1025,7 @@ Two things were at play:
 | `iast/transcribe_check.py` | Pure-function self-check for auto-transcription |
 | `iast/__init__.py` | Package marker |
 | `tools/gen_vectors.py` | Generates the browser demo's default rules and character-by-character parity vectors from `rules.json` (writes into the sibling `setu-web` repository) |
+| `tools/build_readme_html.py` | Renders this manual as the web page `readme.html` (writes into the sibling `setu-web` repository) |
 
 These are **all the files** in the desktop repository. `config.json`, `rules.json.bak-*` (the `backups/` folder) and `iast_debug.log` are generated at run time and excluded by `.gitignore`; the browser demo (`index.html`, `readme.html`, `ai-log.html`, `styles.css`, `js/`, `test/`) lives in a separate repository, `setu-web`, published at `https://triratnawa.github.io/setu-web/`.
 
