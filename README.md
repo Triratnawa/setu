@@ -76,16 +76,16 @@
 | 记号 | 引导键 | 覆盖的字母 |
 |---|---|---|
 | 下加点 | 前置单句点 `.` | ṛ ḷ ṭ ḍ ṇ ṣ ṃ ḥ |
-| 下加点 + 双写 | `.` 后接双写 | ṝ ḹ（`.rr`、`.ll`） |
+| 下加点 + 双写 | `.` 后接双写 | ṝ ḹ |
 | 上加点 | 前置双句点 `..` | ṅ ṁ |
 | 下加其他符号 | 前置单逗号 `,` | r̥ l̥ ḫ ẖ |
-| 下加其他符号 + 双写 | `,` 后接双写 | r̥̄ l̥̄（`,rr`、`,ll`） |
+| 下加其他符号 + 双写 | `,` 后接双写 | r̥̄ l̥̄ |
 | 上加其他符号 | 前置双逗号 `,,` | ñ ś m̐ |
 | 长音 | 双写字母 | ā ī ū ē ō |
 
 引导键可以继续“套”在长音上，前缀不变：`.rr` → ṝ、`.ll` → ḹ（下加点 + 双写），`,rr` → r̥̄、`,ll` → l̥̄（下加其他符号 + 双写）。
 
-两个 `h` 的连声变体归在“下加其他符号”一组、用逗号引导：`,h` → ḫ（upadhmanīya）、`,hh` → ẖ（jihvāmūlīya）。**整套规则唯一的例外是 jihvāmūlīya 的双写**——多写一个 `h` 只为与 upadhmanīya 区分，**不代表长音**。（`h` 的下加点位置已由 visarga `ḥ`，即 `.h`，占用，因此这一组不会写成 `.h`。）
+两个 `h` 的连声变体归在“下加其他符号”一组、用逗号引导：`,h` → ḫ（upadhmanīya）、`,hh` → ẖ（jihvāmūlīya）。**整套规则唯一的例外是 jihvāmūlīya 的双写**——多写一个 `h` 只为与 upadhmanīya 区分，**不代表长音**。
 
 本程序在此之上提供的功能：
 
@@ -189,7 +189,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 
 #### 6. 吠陀 h 变体（前置逗号 + h / 双写 h）
 
-`h` 的下加点位置已被 visarga `ḥ`（`.h`）占掉，两个连声变体因此归到“下加其他符号”一组、用逗号引导；jihvāmūlīya 多写一个 `h` 与 upadhmanīya 区分。这层双写**不代表长音**。
+`,h` → ḫ（upadhmanīya，天城文 `ᳶ`）、`,hh` → ẖ（jihvāmūlīya，天城文 `ᳵ`）：jihvāmūlīya 多写一个 `h` 与 upadhmanīya 区分，这层双写**不代表长音**。
 
 | 输入 Input | 输出 Output | 天城文 | 说明 |
 |------|------|------|------|
@@ -607,16 +607,16 @@ The default keys follow the form and position of each mark: first whether it is 
 | Mark | Leading key | Letters |
 |---|---|---|
 | dot below | one leading period `.` | ṛ ḷ ṭ ḍ ṇ ṣ ṃ ḥ |
-| dot below + doubled | `.` followed by the letter twice | ṝ ḹ (`.rr`, `.ll`) |
+| dot below + doubled | `.` followed by the letter twice | ṝ ḹ |
 | dot above | two leading periods `..` | ṅ ṁ |
 | other mark below | one leading comma `,` | r̥ l̥ ḫ ẖ |
-| other mark below + doubled | `,` followed by the letter twice | r̥̄ l̥̄ (`,rr`, `,ll`) |
+| other mark below + doubled | `,` followed by the letter twice | r̥̄ l̥̄ |
 | other mark above | two leading commas `,,` | ñ ś m̐ |
 | length | the letter written twice | ā ī ū ē ō |
 
 The leading keys stack on top of doubling with the prefix unchanged: `.rr` → ṝ, `.ll` → ḹ (dot below + doubling) and `,rr` → r̥̄, `,ll` → l̥̄ (other mark below + doubling).
 
-The two sandhi variants of `h` belong to the “other mark below” group and take a comma: `,h` → ḫ (upadhmanīya) and `,hh` → ẖ (jihvāmūlīya). **The only exception in the whole scheme is the doubling in jihvāmūlīya** — the extra `h` exists only to keep it apart from upadhmanīya and **has nothing to do with length**. (`h`'s dot-below slot is already taken by the visarga ḥ, i.e. `.h`, so this group never uses `.h`.)
+The two sandhi variants of `h` belong to the “other mark below” group and take a comma: `,h` → ḫ (upadhmanīya) and `,hh` → ẖ (jihvāmūlīya). **The only exception in the whole scheme is the doubling in jihvāmūlīya** — the extra `h` exists only to keep it apart from upadhmanīya and **has nothing to do with length**.
 
 On top of this design the program adds:
 
@@ -720,7 +720,7 @@ The rules live in `rules.json` in the project directory (design: chapter 4) and 
 
 #### 6. Vedic h-variants (leading comma + h / doubled h)
 
-`h` already spends its dot-below slot on the visarga ḥ (`.h`), so the two sandhi variants join the “other mark below” group and take a comma; jihvāmūlīya doubles the `h` to keep the two apart. This doubling is **not** length.
+`,h` → ḫ (upadhmanīya, Devanagari `ᳶ`) and `,hh` → ẖ (jihvāmūlīya, `ᳵ`): jihvāmūlīya doubles the `h` to keep the two apart, and this doubling is **not** length.
 
 | Input | Output | Devanagari | Notes |
 |------|------|------|------|
