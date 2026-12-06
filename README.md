@@ -11,11 +11,7 @@
 
 > **本手册描述的是桌面版**（Windows 上的常驻小工具）。网页试用页 `https://triratnawa.github.io/setu-web/` 用同一套规则、同一套渲染算法复现了它的**大部分主要功能**（试打、换写、键位速查、改键位）；少数只能在桌面版成立的能力——写进任意程序、选中文本就地换写、读取输入法状态——在网页端不可用，试用页自己也会注明。
 >
-> **仓库拆分**：网页试用页（`web/`）在独立仓库 `setu-web`，线上地址 `https://triratnawa.github.io/setu-web/`；本仓库只包含桌面版。手册中提到 `web/…` 路径时，指的是那个仓库里的文件。
->
 > **This manual describes the desktop app** (the small resident tool for Windows). The browser demo `https://triratnawa.github.io/setu-web/` reproduces **most of its main features** with the same rules and the same rendering algorithms (try typing, converting, the key reference, editing rules); a few desktop-only abilities — writing into any program, rewriting a selection in place, reading the IME state — are not available in the browser, and the demo page says so itself.
->
-> **Repository layout** — the browser demo (`web/`) lives in its own repository, `setu-web`, and is published at `https://triratnawa.github.io/setu-web/`; this repository contains the desktop app only. Wherever this manual mentions `web/…` paths, it is describing files in that repository.
 
 ---
 
@@ -42,7 +38,7 @@
 ### 二、主要特性
 
 - **零干扰**：不接管输入法，也不安装键盘布局。除热键命中的那一个主键外，所有按键都原样送达前台程序；只有命中转换规则的字母序列会被就地替换（例如 `hello` 这样没有命中规则的拼写不会被改动）。
-- **在任何程序里都能打（桌面版）**：不装键盘、不改输入法，Word、浏览器、VS Code、终端里都能直接把梵语打出来。
+- **在任何程序里都能打**：不装键盘、不改输入法，Word、浏览器、VS Code、终端里都能直接把梵语打出来。
 - **双输出、双规范**：同一套键位既能写罗马字，也能写天城文；罗马字既支持 IAST，也支持 ISO 15919（含 `r̥` `l̥` `r̥̄` `l̥̄` 这类组合符号写法）。
 - **连声细节可见**：能如实写出 upadhmanīya（`ḫ` / 天城文 `ᳶ`）与 jihvāmūlīya（`ẖ` / `ᳵ`）这类连声写法——它们分别是词末 visarga 出现在 p/ph 与 k/kh 之前的变体（键位 `,h` / `,hh`，见第七章第 6 节）；天城文模式还会逐键重排整词，让元音附标、隐式连字、半字母与词尾 virama 实时成形，ISO 的组合写法也与 IAST 各自区分。
 - **写全 Unicode**：下加点、上加横线、上加点、下加圈、candrabindu、avagraha、daṇḍa、吠陀符号 `ᳶ` `ᳵ`、天城文数字 `०-९` 都在键位表里，不必查码位。
@@ -495,7 +491,7 @@ Word 的自动更正、浏览器语法扩展可能在替换瞬间改写文本，
 | `iast/transcribe_check.py` | 自动转写纯函数自检 |
 | `iast/__init__.py` | 包标记 |
 
-以上即桌面版仓库中的**全部文件**。`config.json`、`rules.json.bak-*`（`backups/` 目录）、`iast_debug.log` 属于运行时生成物，已在 `.gitignore` 中排除；网页数据与网页版手册由开发用脚本生成，这些脚本不随仓库分发；网页试用页（`index.html`、`readme.html`、`ai-log.html`、`styles.css`、`js/`、`test/`）在独立仓库 `setu-web`，在线地址 `https://triratnawa.github.io/setu-web/`。
+以上即本仓库中的**全部文件**。`config.json`、`rules.json.bak-*`（`backups/` 目录）、`iast_debug.log` 属于运行时生成物，已在 `.gitignore` 中排除；网页数据与网页版手册由开发用脚本生成，这些脚本不随仓库分发；网页试用页（`index.html`、`readme.html`、`ai-log.html`、`styles.css`、`js/`、`test/`）在独立仓库 `setu-web`，在线地址 `https://triratnawa.github.io/setu-web/`。
 
 ### 十五、已知限制
 
@@ -574,7 +570,7 @@ Both modes share the same key layout; press `Ctrl+Alt+D` to switch at any time.
 ### 2. Highlights
 
 - **Zero interference**: no input-method takeover and no keyboard layout. Apart from the single hotkey key that is swallowed, every keystroke reaches your app untouched; only sequences that match a conversion rule are rewritten in place (a spelling such as `hello`, which matches no rule, is left alone).
-- **Sanskrit in any program (desktop app)**: no keyboard to install and no input method to change — type Sanskrit straight into Word, a browser, VS Code or a terminal.
+- **Sanskrit in any program**: no keyboard to install and no input method to change — type Sanskrit straight into Word, a browser, VS Code or a terminal.
 - **Two outputs, two conventions**: the same key layout writes Roman transliteration or Devanagari, and Roman output comes in both IAST and ISO 15919 (including the combining forms `r̥` `l̥` `r̥̄` `l̥̄`).
 - **Sandhi detail visible**: fine sandhi spellings such as upadhmanīya (`ḫ` / Devanagari `ᳶ`) and jihvāmūlīya (`ẖ` / `ᳵ`) — the word-final visarga variants before p/ph and k/kh, on the keys `,h` / `,hh` (chapter 7, section 6) — are written exactly as they are; Devanagari mode also re-lays out the whole word on every key press, so dependent vowel signs, conjuncts, half letters and the word-final virama take shape live, and the ISO combining forms stay distinct from the IAST spellings.
 - **Complete Unicode cover**: dots below, macrons, dots above, rings below, candrabindu, avagraha, daṇḍa, the Vedic signs `ᳶ` `ᳵ` and Devanagari digits `०-९` are all on the key map — no code points to memorise.
@@ -1027,7 +1023,7 @@ Two things were at play:
 | `iast/transcribe_check.py` | Pure-function self-check for auto-transcription |
 | `iast/__init__.py` | Package marker |
 
-These are **all the files** in the desktop repository. `config.json`, `rules.json.bak-*` (the `backups/` folder) and `iast_debug.log` are generated at run time and excluded by `.gitignore`; the browser demo's data files and its README page are produced by development-only scripts that are not distributed with the repository; the browser demo (`index.html`, `readme.html`, `ai-log.html`, `styles.css`, `js/`, `test/`) lives in a separate repository, `setu-web`, published at `https://triratnawa.github.io/setu-web/`.
+These are **all the files** in this repository. `config.json`, `rules.json.bak-*` (the `backups/` folder) and `iast_debug.log` are generated at run time and excluded by `.gitignore`; the browser demo's data files and its README page are produced by development-only scripts that are not distributed with the repository; the browser demo (`index.html`, `readme.html`, `ai-log.html`, `styles.css`, `js/`, `test/`) lives in a separate repository, `setu-web`, published at `https://triratnawa.github.io/setu-web/`.
 
 ### 15. Known limitations
 
