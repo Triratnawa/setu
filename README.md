@@ -71,22 +71,21 @@
 
 ### 四、默认规则的设计
 
-默认键位不沿用任何现成工具的键表，而是按五条对应关系自己排的。规则存在 `rules.json`（由图形界面维护），出厂基线是同目录的 `rules.default.json`。
+默认键位按符号的形态与位置成组：先把标记分成“点”与“其他符号”，再看它加在下方还是上方；长音则把同一个字母写两遍。规则存在 `rules.json`（由图形界面维护），出厂基线是同目录的 `rules.default.json`。
 
 | 记号 | 引导键 | 覆盖的字母 |
 |---|---|---|
 | 下加点 | 前置单句点 `.` | ṛ ḷ ṭ ḍ ṇ ṣ ṃ ḥ |
+| 下加点 + 双写 | `.` 后接双写 | ṝ ḹ（`.rr`、`.ll`） |
 | 上加点 | 前置双句点 `..` | ṅ ṁ |
 | 下加其他符号 | 前置单逗号 `,` | r̥ l̥ ḫ ẖ |
+| 下加其他符号 + 双写 | `,` 后接双写 | r̥̄ l̥̄（`,rr`、`,ll`） |
 | 上加其他符号 | 前置双逗号 `,,` | ñ ś m̐ |
 | 长音 | 双写字母 | ā ī ū ē ō |
 
-整套规则只用三层判断：**加的是点还是其他符号**，决定引导键用句点还是逗号；**加在下方还是上方**，决定写一个还是写两个；**同一个字母写两遍**，就是它的长音。
+引导键可以继续“套”在长音上，前缀不变：`.rr` → ṝ、`.ll` → ḹ（下加点 + 双写），`,rr` → r̥̄、`,ll` → l̥̄（下加其他符号 + 双写）。
 
-- 引导键可以继续“套”在长音上，前缀不变：`.rr` → ṝ、`.ll` → ḹ（下加点 + 双写），`,rr` → r̥̄、`,ll` → l̥̄（下加其他符号 + 双写）。
-- 唯一的例外是这对连声变体：`h` 的加点位置已经被 visarga `ḥ`（`.h`）占掉，于是它们归到“下加其他符号”一组、改用逗号引导——`,h` → ḫ（upadhmanīya）、`,hh` → ẖ（jihvāmūlīya）；jihvāmūlīya 多写一个 `h` 与 upadhmanīya 区分。这层双写只表示“h 的变体”，**不属于长音**。
-
-升级说明：旧版本的 `rules.txt` 会在首次启动时**自动导入** `rules.json`（按文件顺序、同名序列取首次出现），导入后原文件改名为 `rules.txt.legacy` 留档，程序此后不再读取任何 txt 规则文件。出厂基线 `rules.default.json` 供编辑器里的「恢复默认」使用。
+两个 `h` 的连声变体归在“下加其他符号”一组、用逗号引导：`,h` → ḫ（upadhmanīya）、`,hh` → ẖ（jihvāmūlīya）。**整套规则唯一的例外是 jihvāmūlīya 的双写**——多写一个 `h` 只为与 upadhmanīya 区分，**不代表长音**。（`h` 的下加点位置已由 visarga `ḥ`，即 `.h`，占用，因此这一组不会写成 `.h`。）
 
 本程序在此之上提供的功能：
 
@@ -417,7 +416,7 @@ Word 的自动更正、浏览器语法扩展可能在替换瞬间改写文本，
 托盘 → **打开设置面板** → **编辑规则…**：`新增规则…` 填序列与结果（右侧字母按钮可插入特殊字符），双击某条即可修改，`删除` 移除条目，最后点 **保存并应用** 立刻生效（自动备份）。规则全部通过界面维护，不需要、也不建议手工编辑 `rules.json`。
 
 **Q6：配置文件和规则文件丢了怎么办？**
-`config.json` 删除后会自动按默认值重建（默认加载项目目录的 `rules.json`、三个热键、罗马字输出）。`rules.json` 丢失时，启动会用随程序附带的 `rules.default.json` 重新建立一份；若连基线也不存在，则生成一个空规则文件并在编辑器里继续添加。旧版本留下的 `rules.txt` 会在首启时自动导入并改名留档。
+`config.json` 删除后会自动按默认值重建（默认加载项目目录的 `rules.json`、三个热键、罗马字输出）。`rules.json` 丢失时，启动会用随程序附带的 `rules.default.json` 重新建立一份；若连基线也不存在，则生成一个空规则文件并在编辑器里继续添加。
 
 **Q7：天城文模式下打出的字母“跳来跳去”？**
 这是“回删替换”式输入法的固有现象（见第九章）。下一个按键或空格后即变成最终形态。
@@ -464,41 +463,37 @@ Word 的自动更正、浏览器语法扩展可能在替换瞬间改写文本，
 |------|------|
 | `Start-Setu.bat` | 双击启动（纯英文 ASCII，避免 cmd 代码页乱码）；关闭其窗口即退出 |
 | `README.md` | 本手册（中文 + English 双语对照） |
+| `LICENSE` | MIT 许可 |
+| `.gitignore` | 忽略运行时生成的文件（配置、日志、备份、缓存） |
+| `requirements.txt` | Python 依赖（keyboard / pystray / Pillow） |
 | `main.py` | 程序入口（装配、键盘钩子、输出模式调度、自动转写接线、语言切换、单实例保护） |
-| `rules.json` | 规则文件（两种模式共用，由图形界面维护） |
-| `rules.default.json` | 规则文件的出厂基线（供「恢复默认」与首次建立使用） |
-| `backups/rules.json.bak-时间戳` | 规则编辑器每次保存前自动生成的备份，滚动保留 5 份（独立目录，不散落在根目录） |
-| `rules.txt.legacy` | 旧版本的 txt 规则文件，升级时自动改名留档（程序不再读取） |
-| `config.json` | 用户配置（首次运行自动生成） |
-| `.gitignore` | 忽略运行时文件（`config.json`、日志、备份与临时文件） |
-| `iast_debug.log` | 调试日志（记录每次按键、匹配与注入动作，用于排查问题） |
-| `requirements.txt` | Python 依赖清单（keyboard / pystray / Pillow） |
+| `rules.json` | 规则数据源（两种输出模式共用，由图形界面维护） |
+| `rules.default.json` | 规则文件的出厂基线（「恢复默认」与首次建立时使用） |
+| `iast/config.py` | `config.json` 读写与默认值 |
 | `iast/i18n.py` | 中英双语文案表与语言解析（含自检 `python -m iast.i18n`） |
-| `iast/devanagari.py` | 罗马字 → 天城文渲染引擎（元音附标、连字、数字、标点；含 `to_devanagari_text`） |
-| `iast/devanagari_reverse.py` | 天城文 → 罗马字（可选 IAST / ISO 15919 风格） |
-| `iast/deva_converter.py` | 天城文模式的按键状态机（整词重排版 + 最小回删 + 智能退格） |
-| `iast/converter.py` | 罗马字模式的按键状态机 |
-| `iast/rule_engine.py` | 规则解析与后缀匹配引擎 |
-| `iast/rule_store.py` | 规则文件的文档模型（解析 / 校验 / 增删改 / 备份 / 原子写回） |
-| `iast/rules_ui.py` | 「转换规则编辑器」图形界面 |
+| `iast/tray.py` | 系统托盘（启停、输出模式、自动转写、方向、风格、写回、语言、设置、规则编辑器、退出） |
 | `iast/settings_ui.py` | 设置面板 |
+| `iast/rules_ui.py` | 「转换规则编辑器」图形界面 |
+| `iast/rule_engine.py` | 规则解析与后缀匹配引擎 |
+| `iast/rule_store.py` | 规则数据的文档模型（校验 / 增删改 / 备份 / 原子写回） |
+| `iast/converter.py` | 罗马字模式的按键状态机 |
+| `iast/deva_converter.py` | 天城文模式的按键状态机（整词重排版 + 最小回删 + 智能退格） |
+| `iast/devanagari.py` | 罗马字 → 天城文渲染引擎（元音附标、连字、数字、标点） |
+| `iast/devanagari_reverse.py` | 天城文 → 罗马字（可选 IAST / ISO 15919 风格） |
+| `iast/inserter.py` | SendInput 回删 + Unicode 注入 |
+| `iast/inject_guard.py` | 注入回波守卫（按键名 + 时间窗记账，含自检） |
+| `iast/hotkey.py` | 热键字符串解析与匹配规则 |
+| `iast/win_ime.py` | 前台输入法中 / 英模式检测（含自检） |
 | `iast/transcribe.py` | 选中文本自动转写编排（读选区 → 判方向 → 转换 → 写回） |
 | `iast/mouse_watch.py` | 左键拖选轮询线程（仅功能开启时存在） |
 | `iast/clipboard.py` | 剪贴板读写 + 非文本格式保护 |
-| `iast/inserter.py` | SendInput 回删 + Unicode 注入 |
-| `iast/inject_guard.py` | 注入回波守卫（按键名 + 时间窗记账，含自检） |
-| `iast/win_ime.py` | 前台输入法中 / 英模式检测（含自检） |
-| `iast/hotkey.py` | 热键字符串解析与匹配规则 |
-| `iast/tray.py` | 系统托盘（启停、输出模式、自动转写、方向、风格、写回、语言、设置、规则编辑器、退出） |
-| `iast/config.py` | `config.json` 读写 |
+| `iast/debuglog.py` | 调试日志 `iast_debug.log`（由 `config.json` 的 `debug` 控制开关） |
 | `iast/iso15919_check.py` | ISO 15919（梵语部分）覆盖自检 |
 | `iast/transcribe_check.py` | 自动转写纯函数自检 |
-| `web/index.html` | 网页试用页（古印度风格扁平化设计，中英双语切换） |
-| `web/ai-log.html` | AI 协作日志页：五轮主要功能的迭代记录——要解决的问题、怎么做的、人工判断与验收（中英双语） |
-| `web/styles.css` | 试用页样式 |
-| `web/js/devanagari.js`、`reverse.js`、`engine.js` | 前端引擎：罗马字 ↔ 天城文双向转换、规则引擎与两套按键状态机（桌面版算法的 JS 移植） |
-| `web/js/rules-data.js`、`i18n.js`、`app.js` | 默认规则数据、中英文案、页面交互 |
-| `web/test/` | 前端测试：与桌面版逐字符比对的一致性向量（含双向转换，`parity.test.js`）、无浏览器冒烟测试、页面静态检查；改动规则后跑 `python web/test/gen_vectors.py` 即可重生成 `rules-data.js` 与向量 |
+| `iast/__init__.py` | 包标记 |
+| `tools/gen_vectors.py` | 从 `rules.json` 生成网页版的默认规则与逐字对拍向量（写入同级的 `setu-web` 仓库） |
+
+以上即桌面版仓库中的**全部文件**。`config.json`、`rules.json.bak-*`（`backups/` 目录）、`iast_debug.log` 属于运行时生成物，已在 `.gitignore` 中排除；网页试用页（`index.html`、`readme.html`、`ai-log.html`、`styles.css`、`js/`、`test/`）在独立仓库 `setu-web`。
 
 ### 十五、已知限制
 
@@ -608,22 +603,21 @@ The table below is compiled from public documentation (checked December 2026); a
 
 ### 4. How the default rules are designed
 
-The default key map does not reproduce any existing tool's key table: it is laid out from five correspondences of its own. The rules live in `rules.json` (maintained through the GUI); the factory baseline is `rules.default.json` beside it.
+The default keys follow the form and position of each mark: first whether it is a dot or some other mark, then whether it sits below or above; a long vowel is the same letter written twice. The rules live in `rules.json` (maintained through the GUI); the factory baseline is `rules.default.json`.
 
 | Mark | Leading key | Letters |
 |---|---|---|
 | dot below | one leading period `.` | ṛ ḷ ṭ ḍ ṇ ṣ ṃ ḥ |
+| dot below + doubled | `.` followed by the letter twice | ṝ ḹ (`.rr`, `.ll`) |
 | dot above | two leading periods `..` | ṅ ṁ |
 | other mark below | one leading comma `,` | r̥ l̥ ḫ ẖ |
+| other mark below + doubled | `,` followed by the letter twice | r̥̄ l̥̄ (`,rr`, `,ll`) |
 | other mark above | two leading commas `,,` | ñ ś m̐ |
 | length | the letter written twice | ā ī ū ē ō |
 
-Three judgements do all the work: **a dot or some other mark** decides period versus comma; **below or above** decides one key versus two; and **a letter written twice** gives its long form.
+The leading keys stack on top of doubling with the prefix unchanged: `.rr` → ṝ, `.ll` → ḹ (dot below + doubling) and `,rr` → r̥̄, `,ll` → l̥̄ (other mark below + doubling).
 
-- The leading keys stack on top of length with the prefix unchanged: `.rr` → ṝ, `.ll` → ḹ (dot below + doubling) and `,rr` → r̥̄, `,ll` → l̥̄ (other mark below + doubling).
-- The one exception is this pair of sandhi variants: `h` already spends its dot-below slot on the visarga ḥ (`.h`), so they join the “other mark below” group and take a comma — `,h` → ḫ (upadhmanīya) and `,hh` → ẖ (jihvāmūlīya), where jihvāmūlīya doubles the `h` to keep the two apart. There the doubling marks an h-variant and **has nothing to do with length**.
-
-Upgrading: an old `rules.txt` is **imported automatically** into `rules.json` on the first start (in file order, first occurrence of a sequence winning); the original is then renamed to `rules.txt.legacy` for the record, and no txt rule file is read after that. The factory baseline ships as `rules.default.json` and is what “Restore defaults” uses.
+The two sandhi variants of `h` belong to the “other mark below” group and take a comma: `,h` → ḫ (upadhmanīya) and `,hh` → ẖ (jihvāmūlīya). **The only exception in the whole scheme is the doubling in jihvāmūlīya** — the extra `h` exists only to keep it apart from upadhmanīya and **has nothing to do with length**. (`h`'s dot-below slot is already taken by the visarga ḥ, i.e. `.h`, so this group never uses `.h`.)
 
 On top of this design the program adds:
 
@@ -954,7 +948,7 @@ Click the corresponding `Record…` in the settings panel and use a different co
 Tray → **Open settings panel** → **Edit rules…**: `New rule…` takes a sequence and a result (the letter buttons insert special characters), double-clicking an entry edits it, `Delete` removes it, and **Save & apply** takes effect at once (with automatic backups). Rules are maintained only through the GUI; hand-editing `rules.json` is neither needed nor recommended.
 
 **Q6: What if the config file or the rules file is lost?**
-Deleting `config.json` rebuilds it with the defaults (loading `rules.json` from the project directory, the three hotkeys, Roman output). If `rules.json` is missing, the program rebuilds it from the shipped `rules.default.json`; if even that baseline is gone, it starts with an empty rule file and you can add rules in the editor. An old `rules.txt` is imported once at first start and then renamed for the record.
+Deleting `config.json` rebuilds it with the defaults (loading `rules.json` from the project directory, the three hotkeys, Roman output). If `rules.json` is missing, the program rebuilds it from the shipped `rules.default.json`; if even that baseline is gone, it starts with an empty rule file and you can add rules in the editor.
 
 **Q7: In Devanagari mode the letters “jump around” as I type?**
 That is inherent to delete-and-replace input methods (see chapter 9). The next key press or space produces the final form.
@@ -1001,41 +995,37 @@ Two things were at play:
 |------|-------------|
 | `Start-Setu.bat` | Double-click to start (plain ASCII English, so a changing cmd code page can never garble it); close its window to quit |
 | `README.md` | This manual (Chinese + English side by side) |
-| `main.py` | Program entry point (wiring, keyboard hook, output-mode dispatch, auto-transcription wiring, language switching, single-instance protection) |
-| `rules.json` | Rule file (shared by both modes, maintained through the GUI) |
-| `rules.default.json` | Factory baseline of the rule file (used by “Restore defaults” and on first start) |
-| `backups/rules.json.bak-<timestamp>` | Backups created automatically before each save in the rule editor, five rolling copies in their own folder |
-| `rules.txt.legacy` | The old txt rule file, renamed on upgrade for the record (never read again) |
-| `config.json` | User configuration (created automatically on first run) |
-| `.gitignore` | Ignores runtime files (`config.json`, logs, backups, temporary files) |
-| `iast_debug.log` | Debug log (records every keystroke, match and injection for troubleshooting) |
+| `LICENSE` | MIT licence |
+| `.gitignore` | Ignores files generated at run time (configuration, logs, backups, caches) |
 | `requirements.txt` | Python dependencies (keyboard / pystray / Pillow) |
+| `main.py` | Program entry point (wiring, keyboard hook, output-mode dispatch, auto-transcription wiring, language switching, single-instance protection) |
+| `rules.json` | Rule data source (shared by both output modes, maintained through the GUI) |
+| `rules.default.json` | Factory baseline of the rules (“Restore defaults” and first start) |
+| `iast/config.py` | `config.json` reading, writing and defaults |
 | `iast/i18n.py` | Chinese/English string tables and language resolution (self-check `python -m iast.i18n`) |
-| `iast/devanagari.py` | Roman → Devanagari rendering engine (dependent vowel signs, conjuncts, digits, punctuation; includes `to_devanagari_text`) |
-| `iast/devanagari_reverse.py` | Devanagari → Roman (IAST or ISO 15919 style) |
-| `iast/deva_converter.py` | Key state machine for Devanagari mode (whole-word re-layout + minimal delete-and-replace + smart backspace) |
-| `iast/converter.py` | Key state machine for Roman mode |
-| `iast/rule_engine.py` | Rule parsing and suffix-matching engine |
-| `iast/rule_store.py` | Document model of the rule file (parse / validate / edit / backup / atomic write-back) |
-| `iast/rules_ui.py` | The “Rule Editor” graphical interface |
+| `iast/tray.py` | System tray (enable/disable, output mode, auto-transcription, direction, style, write-back, language, settings, rule editor, quit) |
 | `iast/settings_ui.py` | Settings panel |
+| `iast/rules_ui.py` | The “Rule Editor” graphical interface |
+| `iast/rule_engine.py` | Rule parsing and suffix-matching engine |
+| `iast/rule_store.py` | Document model of the rule data (validate / edit / back up / atomic write-back) |
+| `iast/converter.py` | Key state machine for Roman mode |
+| `iast/deva_converter.py` | Key state machine for Devanagari mode (whole-word re-layout + minimal delete-and-replace + smart backspace) |
+| `iast/devanagari.py` | Roman → Devanagari rendering engine (dependent vowel signs, conjuncts, digits, punctuation) |
+| `iast/devanagari_reverse.py` | Devanagari → Roman (IAST or ISO 15919 style) |
+| `iast/inserter.py` | SendInput backspaces + Unicode injection |
+| `iast/inject_guard.py` | Echo guard for injected keys (accounted by key name and time window; with self-check) |
+| `iast/hotkey.py` | Hotkey string parsing and matching rules |
+| `iast/win_ime.py` | Foreground IME Chinese/English mode detection (with self-check) |
 | `iast/transcribe.py` | Auto-transcription orchestration (read selection → detect direction → convert → write back) |
 | `iast/mouse_watch.py` | Left-button drag polling thread (exists only while the feature is enabled) |
 | `iast/clipboard.py` | Clipboard read/write plus non-text format protection |
-| `iast/inserter.py` | SendInput backspaces + Unicode injection |
-| `iast/inject_guard.py` | Echo guard for injected keys (accounted by key name and time window; with self-check) |
-| `iast/win_ime.py` | Foreground IME Chinese/English mode detection (with self-check) |
-| `iast/hotkey.py` | Hotkey string parsing and matching rules |
-| `iast/tray.py` | System tray (enable/disable, output mode, auto-transcription, direction, style, write-back, language, settings, rule editor, quit) |
-| `iast/config.py` | `config.json` reading and writing |
+| `iast/debuglog.py` | Debug log `iast_debug.log` (on/off through `debug` in `config.json`) |
 | `iast/iso15919_check.py` | ISO 15919 (Sanskrit subset) coverage self-check |
 | `iast/transcribe_check.py` | Pure-function self-check for auto-transcription |
-| `web/index.html` | Browser demo page (flat, ancient-Indian styling; Chinese/English switch) |
-| `web/ai-log.html` | AI collaboration log: five iterations on the main features — what had to be solved, how it was built, the human judgment and the verification, in both languages |
-| `web/styles.css` | Stylesheet for the demo page |
-| `web/js/devanagari.js`, `reverse.js`, `engine.js` | Front-end engine: two-way Roman ↔ Devanagari conversion, rule engine and both key state machines (a JS port of the desktop algorithms) |
-| `web/js/rules-data.js`, `i18n.js`, `app.js` | Default rule data, bilingual strings, page interaction |
-| `web/test/` | Front-end tests: parity vectors checked character by character against the desktop build (`parity.test.js`), a headless smoke test and static page checks; after changing the rules run `python web/test/gen_vectors.py` to regenerate `rules-data.js` and the vectors |
+| `iast/__init__.py` | Package marker |
+| `tools/gen_vectors.py` | Generates the browser demo's default rules and character-by-character parity vectors from `rules.json` (writes into the sibling `setu-web` repository) |
+
+These are **all the files** in the desktop repository. `config.json`, `rules.json.bak-*` (the `backups/` folder) and `iast_debug.log` are generated at run time and excluded by `.gitignore`; the browser demo (`index.html`, `readme.html`, `ai-log.html`, `styles.css`, `js/`, `test/`) lives in a separate repository, `setu-web`.
 
 ### 15. Known limitations
 
