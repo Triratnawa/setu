@@ -11,6 +11,8 @@
 
 > **本手册描述的是桌面版**（Windows 上的常驻小工具）。网页试用页 `https://triratnawa.github.io/setu-web/` 用同一套规则、同一套渲染算法复现了它的**大部分主要功能**（试打、换写、键位速查、改键位）；少数只能在桌面版成立的能力——写进任意程序、选中文本就地换写、读取输入法状态——在网页端不可用，试用页自己也会注明。
 >
+> **仓库拆分**：网页试用页（`web/`）在独立仓库 `setu-web`，线上地址 `https://triratnawa.github.io/setu-web/`；本仓库只包含桌面版。手册中提到 `web/…` 路径时，指的是那个仓库里的文件。
+>
 > **This manual describes the desktop app** (the small resident tool for Windows). The browser demo `https://triratnawa.github.io/setu-web/` reproduces **most of its main features** with the same rules and the same rendering algorithms (try typing, converting, the key reference, editing rules); a few desktop-only abilities — writing into any program, rewriting a selection in place, reading the IME state — are not available in the browser, and the demo page says so itself.
 >
 > **Repository layout** — the browser demo (`web/`) lives in its own repository, `setu-web`, and is published at `https://triratnawa.github.io/setu-web/`; this repository contains the desktop app only. Wherever this manual mentions `web/…` paths, it is describing files in that repository.
@@ -35,11 +37,12 @@
 
 两种模式共用同一套键位，按 `Ctrl+Alt+D` 随时切换。
 
-> **网页试用**：不想先装软件？网页试用版在 `https://triratnawa.github.io/setu-web/`（仓库 `setu-web`），无需服务器，就能在同一套规则与渲染算法上试打、把已有文字换写法、改规则——见第十四章。
+> **网页试用**：不想先装软件？网页试用版在 `https://triratnawa.github.io/setu-web/`（仓库 `setu-web`），无需服务器，就能在同一套规则与渲染算法上试打、把已有文字换写法、改规则。
 
 ### 二、主要特性
 
 - **零干扰**：不接管输入法，也不安装键盘布局。除热键命中的那一个主键外，所有按键都原样送达前台程序；只有命中转换规则的字母序列会被就地替换（例如 `hello` 这样没有命中规则的拼写不会被改动）。
+- **在任何程序里都能打（桌面版）**：不装键盘、不改输入法，Word、浏览器、VS Code、终端里都能直接把梵语打出来。
 - **双输出、双规范**：同一套键位既能写罗马字，也能写天城文；罗马字既支持 IAST，也支持 ISO 15919（含 `r̥` `l̥` `r̥̄` `l̥̄` 这类组合符号写法）。
 - **连声细节可见**：能如实写出 upadhmanīya（`ḫ` / 天城文 `ᳶ`）与 jihvāmūlīya（`ẖ` / `ᳵ`）这类连声写法——它们分别是词末 visarga 出现在 p/ph 与 k/kh 之前的变体（键位 `,h` / `,hh`，见第七章第 6 节）；天城文模式还会逐键重排整词，让元音附标、隐式连字、半字母与词尾 virama 实时成形，ISO 的组合写法也与 IAST 各自区分。
 - **写全 Unicode**：下加点、上加横线、上加点、下加圈、candrabindu、avagraha、daṇḍa、吠陀符号 `ᳶ` `ᳵ`、天城文数字 `०-९` 都在键位表里，不必查码位。
@@ -154,7 +157,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 
 ### 七、转换规则速查
 
-规则来源：项目目录下的 `rules.json`（设计原则见第四章），全部通过设置面板的 **编辑规则…** 图形界面增删改（见第十一章）。**两种输出模式共用这套键位**：罗马字模式直接写出罗马字；天城文模式把解码出的 IAST 文本再转写为天城文（见第九章）。下面小节的顺序就是默认规则文件里的顺序。
+规则来源：项目目录下的 `rules.json`（设计原则见第四章），全部通过设置面板的 **编辑规则…** 图形界面增删改（见第十一章）。**两种输出模式共用这套键位**：罗马字模式直接写出罗马字；天城文模式把规则解码出的罗马字文本（IAST 或 ISO 15919 写法）再转写为天城文（见第九章）。下面小节的顺序就是默认规则文件里的顺序。
 
 #### 1. 下加点（前置句点 `.`）
 
@@ -277,7 +280,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 
 #### 3. 显式控制键
 
-见第七章第 8 节的表格（`_` 强制 virama、`\` 断开连字等）。
+见第七章第 12 节的表格（`_` 强制 virama、`\` 断开连字等）。
 
 #### 4. 智能回删
 
@@ -347,7 +350,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 - **状态区**：显示当前启用状态、输出模式、自动转写状态与快捷键；按钮可启停转换。
 - **界面语言**（位于状态区正下方）：`自动（跟随系统）` / `中文` / `English` 下拉。切换后界面**立即重建为所选语言、无需重启**；若所选语言与当前实际语言相同（例如系统本就是中文时选 `中文`），只记录选择、不重建窗口。托盘菜单里的 **界面语言** 子菜单效果相同。
 - **规则**：显示当前规则文件 `rules.json` 的路径（只读），右侧 `重新加载规则` 从磁盘重读、`编辑规则…` 打开图形化编辑器。规则完全在界面里维护，不需要打开任何文本文件。
-  - 规则同时作用于两种输出模式：规则命中的结果先作为 IAST 文本，在天城文模式下再继续转写为天城文。
+  - 规则同时作用于两种输出模式：规则命中的结果是罗马字（IAST 或 ISO 15919 写法），在天城文模式下再继续转写为天城文。
 - **输出模式**：罗马字 / 天城文 单选，并显示“切换模式快捷键”及其录制按钮。
 - **选中文本自动转写**：勾选框、快捷键录制按钮、方向三选一、罗马字风格二选一，以及剪贴板保护策略说明。
 - **热键拦截开关**：勾选后，按下启停 / 切模式快捷键时命中的那个按键不会送到前台软件。
@@ -395,7 +398,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 程序被动监听全局键盘（不拦截、不改动未命中的按键），维护一个最近按键缓冲区，每次按键做“后缀最长匹配”。
 
 - **罗马字模式**：命中规则后瞬间发回退键删除原序列并注入罗马字。形如 `.r` 与 `.rr` 的前缀重叠规则会自动等待下一个按键消歧：输入 `.r` 后接着输 `r` 得到 `ṝ`，输空格则得到 `ṛ `。
-- **天城文模式**：命中的 IAST 字符合并成“当前词”，每次按键都重新计算整词的天城文写法，并只替换与上一版不同的尾部（最小回删替换），因此元音附标、连字与半字母都是实时成形的；词末遇到空格 / 标点 / 数字时再“定稿”（补词尾 virama）。
+- **天城文模式**：规则命中的字符（IAST 或 ISO 15919 写法）合并成“当前词”，每次按键都重新计算整词的天城文写法，并只替换与上一版不同的尾部（最小回删替换），因此元音附标、连字与半字母都是实时成形的；词末遇到空格 / 标点 / 数字时再“定稿”（补词尾 virama）。
 - **注入方式**：用 `SendInput` 一次性发出“回删 + Unicode 字符”事件；这些回波会被自己的键盘钩子看见，因此按**键名 + 1.5 秒时间窗**记账吞掉（只吞 `backspace` 这类确实由本程序注入的键），既避免转换回环，又不会误吞用户真实按键。目标若是本程序自己的窗口，则改为直接写入控件。
 
 ### 十三、常见问题（FAQ）
@@ -453,7 +456,7 @@ Word 的自动更正、浏览器语法扩展可能在替换瞬间改写文本，
 
 ① **已修复的缺陷**：注入的回删回波原本是“按次数”吞掉的，不看键名。打字很快时，你的下一个真实按键可能先于回波到达，把配额吃掉——于是这个按键被丢弃（该序列就不再转换），而注入的回删反而被当成真实按键。旧日志里确实留下了这类证据（`吞回波: 1`、`吞回波: left ctrl`）。现在改为**按“键名 + 1.5 秒时间窗”记账**，只吞 `backspace` 这类自己注入的键，配额过期自动作废；顺带把 `left ctrl` 这类修饰键别名也认全了。
 
-② **键序的固有限制**：注入的按键只能排在系统输入队列末尾。若你在回调执行的那几毫秒里已经敲下下一个键，系统会先处理你的按键、再处理注入的回删与字符，极端情况下字符顺序会颠倒。本程序已把回调里最耗时的日志写盘挪到注入之后，并把日志开销从每行约 427µs 降到约 10µs（41 倍），窗口因此小了很多；但“已排队的物理按键永远排在注入事件之前”这一点无法在用户态改变。经验上：正常手速（实测中位间隔 166ms，约 17% 的按键快于 50ms）不会遇到，只有连续极快输入时偶见。若追求极致稳定，可把 `config.json` 的 `debug` 设为 `false` 进一步减负。这一条的来龙去脉（现象 / 原因 / 处理 / 仍未解决的边界）见 **第十六章第 1 条**。
+② **键序的固有限制**：注入的按键只能排在系统输入队列末尾。若你在回调执行的那几毫秒里已经敲下下一个键，系统会先处理你的按键、再处理注入的回删与字符，极端情况下字符顺序会颠倒。本程序已把回调里最耗时的日志写盘挪到注入之后，并把日志开销从每行约 427µs 降到约 10µs（41 倍），窗口因此小了很多；但“已排队的物理按键永远排在注入事件之前”这一点无法在用户态改变。经验上：正常手速（实测中位间隔 166ms，约 17% 的按键快于 50ms）不会遇到，只有连续极快输入时偶见。若追求极致稳定，可把 `config.json` 的 `debug` 设为 `false` 进一步减负。这一条的来龙去脉（现象 / 原因 / 处理 / 仍未解决的边界）见 **第十六章第 2 条**。
 
 
 
@@ -504,11 +507,11 @@ Word 的自动更正、浏览器语法扩展可能在替换瞬间改写文本，
 - 热键默认只拦截命中的那个按键；若某个软件用驱动级热键抢占同一组合，仍需换组合键。用 AltGr（右 Alt）输入欧洲字符时，含 `Ctrl+Alt` 的组合可能被判为热键。
 - 自动转写依赖剪贴板读取选区：非文本剪贴板会跳过，只读页面复制不到就什么都不做；只认拖选，且不做语言识别。
 - 界面语言只有中文 / English；`auto` 只看 Windows 显示语言，不看输入法或区域格式。
-- 连续极快输入时，注入的按键只能排在系统输入队列末尾，个别字符的顺序可能颠倒；正常手速下不会遇到（详见 Q16）。
+- 连续极快输入时，注入的按键只能排在系统输入队列末尾，个别字符的顺序可能颠倒；正常手速下不会遇到（详见 Q17）。
 
 ### 十六、真实用户反馈及改进
 
-下面三条是反馈最多的问题。每条按“现象 → 查到的原因 → 现在的处理 → 仍未解决的边界”写，方便对照自己遇到的情况；技术细节另见第十一章、第十五章与 FAQ 的 Q17。
+每条按“现象 → 查到的原因 → 现在的处理 → 仍未解决的边界”写，方便对照自己遇到的情况；技术细节另见第十一章、第十五章与 FAQ 的 Q17。
 
 #### 1. 组合快捷键与其他软件冲突
 
@@ -566,11 +569,12 @@ Two design choices define it:
 
 Both modes share the same key layout; press `Ctrl+Alt+D` to switch at any time.
 
-> **Try it on the web**: no install needed — the browser demo is published at `https://triratnawa.github.io/setu-web/` (repository `setu-web`), where you can type, convert existing text and edit rules on the very same rules and rendering algorithms (see chapter 14).
+> **Try it on the web**: no install needed — the browser demo is published at `https://triratnawa.github.io/setu-web/` (repository `setu-web`), where you can type, convert existing text and edit rules on the very same rules and rendering algorithms.
 
 ### 2. Highlights
 
 - **Zero interference**: no input-method takeover and no keyboard layout. Apart from the single hotkey key that is swallowed, every keystroke reaches your app untouched; only sequences that match a conversion rule are rewritten in place (a spelling such as `hello`, which matches no rule, is left alone).
+- **Sanskrit in any program (desktop app)**: no keyboard to install and no input method to change — type Sanskrit straight into Word, a browser, VS Code or a terminal.
 - **Two outputs, two conventions**: the same key layout writes Roman transliteration or Devanagari, and Roman output comes in both IAST and ISO 15919 (including the combining forms `r̥` `l̥` `r̥̄` `l̥̄`).
 - **Sandhi detail visible**: fine sandhi spellings such as upadhmanīya (`ḫ` / Devanagari `ᳶ`) and jihvāmūlīya (`ẖ` / `ᳵ`) — the word-final visarga variants before p/ph and k/kh, on the keys `,h` / `,hh` (chapter 7, section 6) — are written exactly as they are; Devanagari mode also re-lays out the whole word on every key press, so dependent vowel signs, conjuncts, half letters and the word-final virama take shape live, and the ISO combining forms stay distinct from the IAST spellings.
 - **Complete Unicode cover**: dots below, macrons, dots above, rings below, candrabindu, avagraha, daṇḍa, the Vedic signs `ᳶ` `ᳵ` and Devanagari digits `०-९` are all on the key map — no code points to memorise.
@@ -685,7 +689,7 @@ By default both hotkeys **intercept the key that fires them**: the letter never 
 
 ### 7. Conversion rules at a glance
 
-The rules live in `rules.json` in the project directory (design: chapter 4) and are added, changed and deleted through **Edit rules…** in the settings panel (chapter 11). **Both output modes share this key layout**: Roman mode writes the Roman letters directly, while Devanagari mode takes the decoded IAST text and transliterates it further into Devanagari (chapter 9). The sections below follow the order of the default rule file.
+The rules live in `rules.json` in the project directory (design: chapter 4) and are added, changed and deleted through **Edit rules…** in the settings panel (chapter 11). **Both output modes share this key layout**: Roman mode writes the Roman letters directly, while Devanagari mode takes the decoded Roman text (IAST or ISO 15919 spellings) and transliterates it further into Devanagari (chapter 9). The sections below follow the order of the default rule file.
 
 #### 1. Dots below (leading period `.`)
 
@@ -808,7 +812,7 @@ Because the whole word is re-laid out repeatedly, you briefly see unconverted La
 
 #### 3. Explicit control keys
 
-See the table in chapter 7, section 8 (`_` forces a virama, `\` breaks a conjunct, and so on).
+See the table in chapter 7, section 12 (`_` forces a virama, `\` breaks a conjunct, and so on).
 
 #### 4. Smart backspace
 
@@ -878,7 +882,7 @@ Right-click the tray icon → **Open settings panel** (it also opens automatical
 - **Status area**: the current enabled state, output mode, auto-transcribe state and hotkeys; the button toggles conversion.
 - **Language** (directly under the status area): the `Auto (system)` / `中文` / `English` drop-down. The interface is **rebuilt in the chosen language immediately, with no restart**; if the chosen language resolves to the one already in use (for example picking `中文` on a Chinese system), the choice is only recorded and no window is rebuilt. The **Language** submenu in the tray does the same.
 - **Rules**: shows the path of the current `rules.json` (read-only), with **Reload rules** to re-read it from disk and **Edit rules…** to open the graphical editor. Rules are maintained entirely in the GUI; there is no text file to open.
-  - Rules affect both output modes: the matched result is first treated as IAST text and, in Devanagari mode, transliterated onward.
+  - Rules affect both output modes: the matched result is Roman text (IAST or ISO 15919 spellings) and, in Devanagari mode, transliterated onward.
 - **Output mode**: Roman / Devanagari radio buttons, plus the “switch-mode hotkey” and its record button.
 - **Auto-transcribe selection**: checkbox, hotkey record button, the three-way direction choice, the two-way style choice, and a note on the clipboard policy.
 - **Hotkey interception switch**: when checked, the key that fires the enable/disable or switch-mode hotkey is not delivered to the foreground application.
@@ -926,7 +930,7 @@ Click **Edit rules…** in the settings panel to open the “Rule Editor”. It 
 The program listens to the global keyboard passively (it never intercepts keys and never touches keys that do not match), keeps a buffer of the most recent keystrokes, and performs a “longest suffix match” on every key press.
 
 - **Roman mode**: when a rule matches, it instantly sends backspaces to delete the original sequence and injects the Roman character. Rules whose prefixes overlap, such as `.r` and `.rr`, wait for the next key to disambiguate: after `.r`, typing `r` gives `ṝ`, while typing Space gives `ṛ `.
-- **Devanagari mode**: the matched IAST characters are merged into the “current word”; every key press recomputes the Devanagari spelling of the whole word and replaces only the tail that differs from the previous version (minimal delete-and-replace), so dependent vowel signs, conjuncts and half letters take shape in real time; a word is “finalised” (word-final virama added) at a space, punctuation mark or digit.
+- **Devanagari mode**: the matched characters (IAST or ISO 15919 spellings) are merged into the “current word”; every key press recomputes the Devanagari spelling of the whole word and replaces only the tail that differs from the previous version (minimal delete-and-replace), so dependent vowel signs, conjuncts and half letters take shape in real time; a word is “finalised” (word-final virama added) at a space, punctuation mark or digit.
 - **Injection**: `SendInput` is used to emit “backspaces + Unicode characters” in one batch. Those echoes come back through the program's own keyboard hook, so they are swallowed by **key name within a 1.5-second window** (only keys the program itself injected, such as `backspace`) — this prevents a conversion loop without ever eating a real keystroke. When the target is one of the program's own windows, the text is written straight into the widget instead.
 
 ### 13. FAQ
@@ -984,7 +988,7 @@ Two things were at play:
 
 ① **A fixed defect**: the echoes of the injected backspaces used to be swallowed purely by count, ignoring the key name. When you type fast, your next real keystroke can arrive before those echoes, consume the allowance — that keystroke is dropped (so its sequence never converts) while the injected backspace is treated as a real key. The old log contained exactly that evidence (`吞回波: 1`, `吞回波: left ctrl`). Echoes are now accounted **by key name within a 1.5-second window** (only keys the program injected, such as `backspace`), the allowance expires on its own, and modifier aliases such as `left ctrl` are recognised.
 
-② **An inherent ordering limit**: injected keys can only join the end of the system input queue. If you press the next key during the few milliseconds of the callback, the system processes your key first and the injected delete-and-type afterwards, so at extreme speed the order can invert. The most expensive work (log writing) has been moved after the injection and made 41× cheaper (≈427µs → ≈10µs per line), which shrinks the window a lot, but a physical key already queued cannot be reordered from user mode. In practice normal typing (median gap measured at 166 ms; about 17% of keys faster than 50 ms) never hits this; only sustained very fast input occasionally does. For maximum stability set `debug` to `false` in `config.json`. The full story of this item — symptom, cause, what we did, what is still open — is in **chapter 16, item 1**.
+② **An inherent ordering limit**: injected keys can only join the end of the system input queue. If you press the next key during the few milliseconds of the callback, the system processes your key first and the injected delete-and-type afterwards, so at extreme speed the order can invert. The most expensive work (log writing) has been moved after the injection and made 41× cheaper (≈427µs → ≈10µs per line), which shrinks the window a lot, but a physical key already queued cannot be reordered from user mode. In practice normal typing (median gap measured at 166 ms; about 17% of keys faster than 50 ms) never hits this; only sustained very fast input occasionally does. For maximum stability set `debug` to `false` in `config.json`. The full story of this item — symptom, cause, what we did, what is still open — is in **chapter 16, item 2**.
 
 
 
@@ -1035,11 +1039,11 @@ These are **all the files** in the desktop repository. `config.json`, `rules.jso
 - By default the hotkeys intercept only the key that fires them; if some software claims the same combination with a driver-level hotkey, pick another one. When AltGr (right Alt) is used for European characters, combinations containing `Ctrl+Alt` may be mistaken for hotkeys.
 - Auto-transcription reads the selection through the clipboard: non-text clipboards are skipped and read-only pages cannot be copied at all; it only recognises drag selections and does no language detection.
 - The interface offers Chinese and English only; `auto` looks at the Windows display language, not at the IME or the regional settings.
-- During sustained very fast input, injected keys can only join the end of the system input queue, so the odd character may end up out of order; normal typing does not hit this (see Q16).
+- During sustained very fast input, injected keys can only join the end of the system input queue, so the odd character may end up out of order; normal typing does not hit this (see Q17).
 
 ### 16. Real user feedback and what we changed
 
-These three come up most often. Each is written as symptom → cause we found → what we did → what is still left, so you can match it against your own case; technical details are in chapters 11 and 15 and FAQ Q17.
+Each is written as symptom → cause we found → what we did → what is still left, so you can match it against your own case; technical details are in chapters 11 and 15 and FAQ Q17.
 
 #### 1. Hotkey combinations colliding with other software
 

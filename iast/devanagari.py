@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """罗马字（IAST / ISO 15919）→ 天城文（Devanagari）渲染引擎。
 
-本模块是纯函数实现：输入一段“已解码的 IAST 文本”，输出天城文文本；
+本模块是纯函数实现：输入一段“已解码的罗马字文本（IAST 或 ISO 15919 写法）”，输出天城文文本；
 按键解码 / 实时预览 / 回删替换由 ``deva_converter.DevaConverter`` 负责。
 
 排版机制（对应 devanagari.txt 的需求）：
@@ -119,7 +119,7 @@ def normalize(text):
 
 
 def tokenize(text):
-    """把 IAST 文本切成 (类型, 值) 记号序列。
+    """把罗马字文本切成 (类型, 值) 记号序列。
 
     类型：cons（辅音）、vowel（元音）、sign（附加符号）、virama（显式 virama）、
     zwnj（连字分隔）、raw（原样输出，含数字映射）。
@@ -146,7 +146,7 @@ def is_combining(ch):
 
 
 def pop_char_len(text):
-    """从词尾回退一个 IAST 字符所需的码位数量（组合标记与基字符一起回退）。"""
+    """从词尾回退一个罗马字字符所需的码位数量（组合标记与基字符一起回退）。"""
     if not text:
         return 0
     k = 1
@@ -156,9 +156,9 @@ def pop_char_len(text):
 
 
 def render(text, final=False):
-    """把 IAST 文本渲染为天城文。
+    """把罗马字文本渲染为天城文。
 
-    :param text: IAST 文本（可含 ``_`` / ``\\`` 控制字符）
+    :param text: 罗马字文本（IAST 或 ISO 15919 写法，可含 ``_`` / ``\\`` 控制字符）
     :param final: 是否为“整词定稿”——为 True 时词尾辅音补 virama，
                   ``oṃ`` 输出 ॐ
     """
