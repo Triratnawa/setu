@@ -37,7 +37,7 @@
 
 ### 二、主要特性
 
-- **零干扰**：不接管输入法，也不安装键盘布局。除热键命中的那一个主键外，所有按键都原样送达前台程序；只有命中转换规则的字母序列会被就地替换（例如 `hello` 这样没有命中规则的拼写不会被改动）。
+- **零干扰**：不接管输入法，也不安装键盘布局。除热键命中的那一个主键外，所有按键都原样送达前台程序；只有命中转换规则的字母序列会被就地替换。
 - **在任何程序里都能打**：不装键盘、不改输入法，Word、浏览器、VS Code、终端里都能直接把梵语打出来。
 - **双输出、双规范**：同一套键位既能写罗马字，也能写天城文；罗马字既支持 IAST，也支持 ISO 15919（含 `r̥` `l̥` `r̥̄` `l̥̄` 这类组合符号写法）。
 - **连声细节可见**：能如实写出 upadhmanīya（`ḫ` / 天城文 `ᳶ`）与 jihvāmūlīya（`ẖ` / `ᳵ`）这类连声写法——它们分别是词末 visarga 出现在 p/ph 与 k/kh 之前的变体（键位 `,h` / `,hh`，见第七章第 6 节）；天城文模式还会逐键重排整词，让元音附标、隐式连字、半字母与词尾 virama 实时成形，ISO 的组合写法也与 IAST 各自区分。
@@ -106,7 +106,6 @@
 **启动**：双击项目目录下的 `Start-Setu.bat`。启动后会出现一个控制台窗口、系统托盘（屏幕右下角）中的红色「梵」字图标，并**自动弹出设置面板**，可以直接配置或试打。
 
 - 关掉设置面板只是回到托盘运行状态；**保持控制台窗口开启（可最小化）程序就持续运行，关闭该窗口即终止程序。**
-- 控制台每行都同时给出中文与英文：首行是双语定位语，其后的快捷键、输出模式、规则条数等也是中英各一行。
 - 不想每次启动都弹窗，把 `config.json` 的 `open_settings_on_start` 设为 `false`。
 - 程序有单实例保护：重复启动只提示“已在运行中”，不会叠加（互斥体名为 `Setu_SingleInstance`，同时占用旧名 `IAST_Assistant_SingleInstance`，因此升级期间新旧版本也不会双开）。
 
@@ -304,7 +303,7 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 
 ### 十、选中文本自动转写
 
-用鼠标拖选一段文字，松手后本程序把选区**原地换成另一种书写系统**：天城文 → 罗马字，罗马字 → 天城文。功能默认关闭，按 `Ctrl+Alt+T` 开关。
+用鼠标拖选一段**已经输入的文字**（聊天窗口、浏览器、Word、编辑器等各类程序的输入框与文本区里的文字都算），松手后本程序把选区**原地换成另一种书写系统**：天城文 → 罗马字，罗马字 → 天城文。功能默认关闭，按 `Ctrl+Alt+T` 开关。
 
 #### 1. 打开方式
 
@@ -399,13 +398,13 @@ pythonw main.py    # 静默后台，无控制台窗口（退出需通过托盘�
 
 ### 十三、常见问题（FAQ）
 
-**Q1：输入 `aa` 没有转换？**
+**Q1：输入后没有转换？**
 依次检查：① 是否被停用了（按 `Ctrl+Alt+I`，或看托盘图标是否变灰）；② 打开 `iast_debug.log` 看有没有按键记录——完全没有说明全局钩子没生效（启动时控制台应有 `[严重]` 警告），可尝试以管理员身份运行；③ 日志里若出现“IME 中文模式，跳过转换”，说明输入法在中文模式，切到英文模式即可；④ 目标程序是否以管理员权限运行（管理员窗口收不到模拟按键）。
 
 **Q2：在 Word / 浏览器里替换时位置错乱？**
 Word 的自动更正、浏览器语法扩展可能在替换瞬间改写文本，形成竞争。建议在被影响的软件里关掉自动更正，或先在记事本里验证。天城文模式对 Word 的“字形簇整体回删”尤其敏感（见第十五章）。
 
-**Q3：终端里 `r̥` 显示成两个符号？**
+**Q3：终端里 `r̥`（或者其他组合字符）显示成两个符号？**
 这是终端对组合字符（U+0325 下加圈、U+0304 上加横线）的渲染差异，字符本身是正确的，粘到 Word / 浏览器里就正常。
 
 **Q4：`Ctrl+Alt+I` / `Ctrl+Alt+D` 与别的软件冲突？**
@@ -501,9 +500,9 @@ Word 的自动更正、浏览器语法扩展可能在替换瞬间改写文本，
 - 天城文模式依赖编辑器“逐字回删”的行为：若目标程序把字形簇整体回删（Word 等富文本编辑器常见），替换位置可能偏移；出现错位时按一次 `Ctrl+Z` 撤销后重新输入即可。
 - 吠陀符号 `ᳵ` / `ᳶ` 需要支持 Vedic Extensions 的字体才能显示。
 - 热键默认只拦截命中的那个按键；若某个软件用驱动级热键抢占同一组合，仍需换组合键。用 AltGr（右 Alt）输入欧洲字符时，含 `Ctrl+Alt` 的组合可能被判为热键。
-- 自动转写依赖剪贴板读取选区：非文本剪贴板会跳过，只读页面复制不到就什么都不做；只认拖选，且不做语言识别。
+- 自动转写只处理可复制的文本（各类输入框与文本区里的文字）：非文本剪贴板会跳过，只读页面复制不到就什么都不做；只认拖选，且不做语言识别。
 - 界面语言只有中文 / English；`auto` 只看 Windows 显示语言，不看输入法或区域格式。
-- 连续极快输入时，注入的按键只能排在系统输入队列末尾，个别字符的顺序可能颠倒；正常手速下不会遇到（详见 Q17）。
+- 连续极快输入时，注入的按键只能排在系统输入队列末尾，个别字符的顺序可能颠倒；正常手速下不会遇到（详见 FAQ 的 Q17）。
 
 ### 十六、真实用户反馈及改进
 
@@ -569,7 +568,7 @@ Both modes share the same key layout; press `Ctrl+Alt+D` to switch at any time.
 
 ### 2. Highlights
 
-- **Zero interference**: no input-method takeover and no keyboard layout. Apart from the single hotkey key that is swallowed, every keystroke reaches your app untouched; only sequences that match a conversion rule are rewritten in place (a spelling such as `hello`, which matches no rule, is left alone).
+- **Zero interference**: no input-method takeover and no keyboard layout. Apart from the single hotkey key that is swallowed, every keystroke reaches your app untouched; only sequences that match a conversion rule are rewritten in place.
 - **Sanskrit in any program**: no keyboard to install and no input method to change — type Sanskrit straight into Word, a browser, VS Code or a terminal.
 - **Two outputs, two conventions**: the same key layout writes Roman transliteration or Devanagari, and Roman output comes in both IAST and ISO 15919 (including the combining forms `r̥` `l̥` `r̥̄` `l̥̄`).
 - **Sandhi detail visible**: fine sandhi spellings such as upadhmanīya (`ḫ` / Devanagari `ᳶ`) and jihvāmūlīya (`ẖ` / `ᳵ`) — the word-final visarga variants before p/ph and k/kh, on the keys `,h` / `,hh` (chapter 7, section 6) — are written exactly as they are; Devanagari mode also re-lays out the whole word on every key press, so dependent vowel signs, conjuncts, half letters and the word-final virama take shape live, and the ISO combining forms stay distinct from the IAST spellings.
@@ -638,7 +637,6 @@ One boundary case is documented deliberately: **ळ (ISO `ḷ`)**. Following IAS
 **Starting**: double-click `Start-Setu.bat`. A console window appears, a red 梵 icon appears in the system tray, and the **settings panel opens automatically** so you can configure the program or try it out right away.
 
 - Closing the settings panel only returns the program to the tray; **the console window must stay open (it may be minimised) for the program to keep running, and closing it quits the program.**
-- Every console line is bilingual: the first line is the bilingual tagline, and the hotkeys, output mode and rule count that follow each appear once in Chinese and once in English.
 - To suppress the popup, set `open_settings_on_start` to `false` in `config.json`.
 - The program is single-instance protected: a second start only reports “already running”. The mutex is `Setu_SingleInstance`, and the legacy name `IAST_Assistant_SingleInstance` is held as well, so an old and a new version cannot run side by side during an upgrade.
 
@@ -836,7 +834,7 @@ An `r` after a vowel is automatically written as the superscript repha (`dharma`
 
 ### 10. Auto-transcribe the selection
 
-Drag-select a piece of text, and on release the program **rewrites the selection in the other writing system**: Devanagari → Roman, or Roman → Devanagari. The feature is off by default; toggle it with `Ctrl+Alt+T`.
+Drag-select text that is **already typed into an input box or text area** (chat windows, browsers, Word, editors — any program), and on release the program **rewrites the selection in the other writing system**: Devanagari → Roman, or Roman → Devanagari. The feature is off by default; toggle it with `Ctrl+Alt+T`.
 
 #### 1. Turning it on
 
@@ -931,13 +929,13 @@ The program listens to the global keyboard passively (it never intercepts keys a
 
 ### 13. FAQ
 
-**Q1: Typing `aa` does not convert?**
+**Q1: Typing a sequence does not convert?**
 Check in order: (1) is conversion paused (press `Ctrl+Alt+I`, or see whether the tray icon is grey); (2) open `iast_debug.log` — if there are no key records at all, the global hook is not working (the console should have printed a `[FATAL]` warning at startup), so try running the program as administrator; (3) if the log shows “IME 中文模式，跳过转换”, the IME is in Chinese mode — switch it to English; (4) is the target program running as administrator? Administrator windows cannot receive simulated keystrokes.
 
 **Q2: Replacement behaves strangely in Word or a browser?**
 Word's AutoCorrect and grammar-style browser extensions may rewrite the text at the very moment of replacement, creating a race. Turn AutoCorrect off in the affected software, or verify in Notepad first. Devanagari mode is especially sensitive to Word's whole-glyph-cluster deletion (chapter 15).
 
-**Q3: In a terminal, `r̥` shows as two separate symbols?**
+**Q3: In a terminal, `r̥` (or another combining character) shows as two separate symbols?**
 That is a difference in how the terminal renders combining characters (U+0325 ring below, U+0304 macron). The characters themselves are correct and display properly when pasted into Word or a browser.
 
 **Q4: `Ctrl+Alt+I` / `Ctrl+Alt+D` clash with other software?**
@@ -1033,9 +1031,9 @@ These are **all the files** in this repository. `config.json`, `rules.json.bak-*
 - Devanagari mode relies on the editor's “delete one character at a time” behaviour: if the target program deletes a glyph cluster as a whole (common in rich-text editors such as Word), the replacement position may shift — press `Ctrl+Z` once and retype.
 - The Vedic signs `ᳵ` / `ᳶ` need a font that covers Vedic Extensions to be visible.
 - By default the hotkeys intercept only the key that fires them; if some software claims the same combination with a driver-level hotkey, pick another one. When AltGr (right Alt) is used for European characters, combinations containing `Ctrl+Alt` may be mistaken for hotkeys.
-- Auto-transcription reads the selection through the clipboard: non-text clipboards are skipped and read-only pages cannot be copied at all; it only recognises drag selections and does no language detection.
+- Auto-transcription only handles copyable text (text typed into input boxes and text areas): non-text clipboards are skipped and read-only pages cannot be copied at all; it only recognises drag selections and does no language detection.
 - The interface offers Chinese and English only; `auto` looks at the Windows display language, not at the IME or the regional settings.
-- During sustained very fast input, injected keys can only join the end of the system input queue, so the odd character may end up out of order; normal typing does not hit this (see Q17).
+- During sustained very fast input, injected keys can only join the end of the system input queue, so the odd character may end up out of order; normal typing does not hit this (see FAQ Q17).
 
 ### 16. Real user feedback and what we changed
 
