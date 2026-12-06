@@ -9,11 +9,11 @@
 <!-- 署名占位 / Attribution placeholder -->
 > **（署名占位 · Attribution placeholder）**
 
-> **本手册描述的是桌面版**（Windows 上的常驻小工具）。网页试用页 `web/index.html` 用同一套规则、同一套渲染算法复现了它的**大部分主要功能**（试打、换写、键位速查、改键位）；少数只能在桌面版成立的能力——写进任意程序、选中文本就地换写、读取输入法状态——在网页端不可用，试用页自己也会注明。
+> **本手册描述的是桌面版**（Windows 上的常驻小工具）。网页试用页 `https://triratnawa.github.io/setu-web/` 用同一套规则、同一套渲染算法复现了它的**大部分主要功能**（试打、换写、键位速查、改键位）；少数只能在桌面版成立的能力——写进任意程序、选中文本就地换写、读取输入法状态——在网页端不可用，试用页自己也会注明。
 >
-> **This manual describes the desktop app** (the small resident tool for Windows). The browser demo `web/index.html` reproduces **most of its main features** with the same rules and the same rendering algorithms (try typing, converting, the key reference, editing rules); a few desktop-only abilities — writing into any program, rewriting a selection in place, reading the IME state — are not available in the browser, and the demo page says so itself.
+> **This manual describes the desktop app** (the small resident tool for Windows). The browser demo `https://triratnawa.github.io/setu-web/` reproduces **most of its main features** with the same rules and the same rendering algorithms (try typing, converting, the key reference, editing rules); a few desktop-only abilities — writing into any program, rewriting a selection in place, reading the IME state — are not available in the browser, and the demo page says so itself.
 >
-> **Repository layout** — the browser demo (`web/`) lives in its own repository, `setu-web`, and is hosted separately; this repository contains the desktop app only. Wherever this manual mentions `web/…` paths, it is describing files in that repository.
+> **Repository layout** — the browser demo (`web/`) lives in its own repository, `setu-web`, and is published at `https://triratnawa.github.io/setu-web/`; this repository contains the desktop app only. Wherever this manual mentions `web/…` paths, it is describing files in that repository.
 
 ---
 
@@ -35,7 +35,7 @@
 
 两种模式共用同一套键位，按 `Ctrl+Alt+D` 随时切换。
 
-> **网页试用**：不想先装软件？网页试用版单独托管在 `setu-web` 仓库（地址见该仓库主页），无需服务器，就能在同一套规则与渲染算法上试打、把已有文字换写法、改规则——见第十四章。
+> **网页试用**：不想先装软件？网页试用版在 `https://triratnawa.github.io/setu-web/`（仓库 `setu-web`），无需服务器，就能在同一套规则与渲染算法上试打、把已有文字换写法、改规则——见第十四章。
 
 ### 二、主要特性
 
@@ -493,7 +493,7 @@ Word 的自动更正、浏览器语法扩展可能在替换瞬间改写文本，
 | `iast/__init__.py` | 包标记 |
 | `tools/gen_vectors.py` | 从 `rules.json` 生成网页版的默认规则与逐字对拍向量（写入同级的 `setu-web` 仓库） |
 
-以上即桌面版仓库中的**全部文件**。`config.json`、`rules.json.bak-*`（`backups/` 目录）、`iast_debug.log` 属于运行时生成物，已在 `.gitignore` 中排除；网页试用页（`index.html`、`readme.html`、`ai-log.html`、`styles.css`、`js/`、`test/`）在独立仓库 `setu-web`。
+以上即桌面版仓库中的**全部文件**。`config.json`、`rules.json.bak-*`（`backups/` 目录）、`iast_debug.log` 属于运行时生成物，已在 `.gitignore` 中排除；网页试用页（`index.html`、`readme.html`、`ai-log.html`、`styles.css`、`js/`、`test/`）在独立仓库 `setu-web`，在线地址 `https://triratnawa.github.io/setu-web/`。
 
 ### 十五、已知限制
 
@@ -567,7 +567,7 @@ Two design choices define it:
 
 Both modes share the same key layout; press `Ctrl+Alt+D` to switch at any time.
 
-> **Try it on the web**: no install needed — the browser demo is hosted separately from the `setu-web` repository (the address is on that repository's page), where you can type, convert existing text and edit rules on the very same rules and rendering algorithms (see chapter 14).
+> **Try it on the web**: no install needed — the browser demo is published at `https://triratnawa.github.io/setu-web/` (repository `setu-web`), where you can type, convert existing text and edit rules on the very same rules and rendering algorithms (see chapter 14).
 
 ### 2. Highlights
 
@@ -1025,7 +1025,7 @@ Two things were at play:
 | `iast/__init__.py` | Package marker |
 | `tools/gen_vectors.py` | Generates the browser demo's default rules and character-by-character parity vectors from `rules.json` (writes into the sibling `setu-web` repository) |
 
-These are **all the files** in the desktop repository. `config.json`, `rules.json.bak-*` (the `backups/` folder) and `iast_debug.log` are generated at run time and excluded by `.gitignore`; the browser demo (`index.html`, `readme.html`, `ai-log.html`, `styles.css`, `js/`, `test/`) lives in a separate repository, `setu-web`.
+These are **all the files** in the desktop repository. `config.json`, `rules.json.bak-*` (the `backups/` folder) and `iast_debug.log` are generated at run time and excluded by `.gitignore`; the browser demo (`index.html`, `readme.html`, `ai-log.html`, `styles.css`, `js/`, `test/`) lives in a separate repository, `setu-web`, published at `https://triratnawa.github.io/setu-web/`.
 
 ### 15. Known limitations
 
