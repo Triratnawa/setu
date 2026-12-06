@@ -6,8 +6,9 @@
 
 [中文](#中文) · [English](#english)
 
-<!-- 署名占位 / Attribution placeholder -->
-> **（署名占位 · Attribution placeholder）**
+> **YANG Huaizhe**
+>
+> **YANG Huaizhe**
 
 > **本手册描述的是桌面版**（Windows 上的常驻小工具）。网页试用页 `https://triratnawa.github.io/setu-web/` 用同一套规则、同一套渲染算法复现了它的**大部分主要功能**（试打、换写、键位速查、改键位）；少数只能在桌面版成立的能力——写进任意程序、选中文本就地换写、读取输入法状态——在网页端不可用，试用页自己也会注明。
 >
