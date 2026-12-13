@@ -1,0 +1,13 @@
+# 运行时生成的文件
+config.json
+iast_debug.log
+backups/
+rules.txt.legacy
+*.pyc
+__pycache__/
+.tmp-*
+_*.png
+
+# 编辑器 / 系统杂项
+.DS_Store
+Thumbs.db
