@@ -1,0 +1,16 @@
+# 运行时生成的文件
+config.json
+iast_debug.log
+backups/
+rules.txt.legacy
+*.pyc
+__pycache__/
+.tmp-*
+_*.png
+
+# 编辑器 / 系统杂项
+.DS_Store
+Thumbs.db
+
+# 已退役的旧键位留档（不应出现在发布仓库）
+legacy-keymap.json
